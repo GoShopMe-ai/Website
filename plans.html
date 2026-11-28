@@ -1042,10 +1042,10 @@ function gsmSite(){
         <div class="plan-name">Free <span>(Explorer)</span></div>
         <div class="plan-price"><span class="amount" data-plan="free">0</span><span class="per"></span></div>
         <div class="plan-save"></div>
-        <div class="plan-credits" data-credits="free">40 AI credits/month</div>
+        <div class="plan-credits" data-credits="free">40 AI credits/month + 60 welcome credits</div>
         <ul>
           <li>Everything in GoShopMe, with every ShAI feature</li>
-          <li>40 AI credits every month</li>
+          <li>40 AI credits every month, plus 60 welcome credits for your first 30 days</li>
           <li>Good for trying ShAI and occasional shopping</li>
         </ul>
         <a class="plan-btn" href="#" data-go="start">Get started</a>
@@ -1080,9 +1080,27 @@ function gsmSite(){
   </div>
 </section>
 
+<section class="plans-compare">
+  <div class="container">
+    <h2>Need more credits?</h2>
+    <p class="credits-intro">Top up with a credit pack at any time. Pack credits last 12 months, and your plan credits are always used first.</p>
+    <div class="credit-grid" style="grid-template-columns:repeat(3,1fr);">
+      <div class="credit-item"><div class="credit-num">250</div><div class="credit-what">credits</div><div class="credit-label">Credit pack S</div></div>
+      <div class="credit-item"><div class="credit-num">500</div><div class="credit-what">credits</div><div class="credit-label">Credit pack M</div></div>
+      <div class="credit-item"><div class="credit-num">1,000</div><div class="credit-what">credits</div><div class="credit-label">Credit pack L</div></div>
+    </div>
+    <p class="credit-costs">Buy packs on your GoShopMe account at app.goshopme.ai, where you see the price for your country.</p>
+    <div class="faq-cta"><a class="plan-btn" href="#" data-go="manage">Buy credits</a></div>
+  </div>
+</section>
+
 <section class="plans-faq">
   <div class="container">
     <h2>Questions</h2>
+    <details><summary>What are AI credits?</summary><p>Every time ShAI works for you, she uses a few credits. Quick things like a chat message use only a few; bigger tasks, like finding clothes from a photo, use more. Your plan gives you a set number of credits each month, and the app shows how many you have used and when they reset.</p></details>
+    <details><summary>What happens when I run out?</summary><p>ShAI lets you know. You can buy a credit pack on goshopme.ai or wait until your credits reset. Plan credits don&rsquo;t roll over to the next month; pack credits last 12 months.</p></details>
+    <details><summary>What is the welcome bonus?</summary><p>New accounts get 60 extra credits on top of the Free plan&rsquo;s 40 a month. The bonus expires 30 days after you sign up.</p></details>
+    <details><summary>Do prices include VAT?</summary><p>You always see the final price for your country, including any VAT, before you pay.</p></details>
     <details><summary>How do I pay?</summary><p>Plans are paid by card through Revolut, on your GoShopMe account at app.goshopme.ai. We never see your full card number.</p></details>
     <details><summary>Can I cancel anytime?</summary><p>Yes. Cancel in Settings &gt; Billing on app.goshopme.ai. You keep your plan until the end of the period you paid for.</p></details>
     <details><summary>When does my plan start?</summary><p>At once. Your new plan shows in the GoShopMe app as soon as the payment goes through.</p></details>
@@ -1179,7 +1197,7 @@ window.addEventListener('resize', sendHeight);
 </script>
 <script>
 (function () {
-  var API = 'https://goshopme-api-392592724875.us-central1.run.app/subscriptions/pricing';
+  var API = 'https://api.goshopme.ai/subscriptions/pricing';
   var BILLING_URL = 'https://app.goshopme.ai/settings/billing';
   var params = new URLSearchParams(location.search);
   var currency = (params.get('currency') || 'EUR').toUpperCase();
@@ -1188,10 +1206,10 @@ window.addEventListener('resize', sendHeight);
   var PERIOD = { weekly: 'weekly', monthly: 'monthly', yearly: 'annual' };
   var SUFFIX = { weekly: '/week', monthly: '/month', yearly: '/year' };
   var CREDITS = {
-    essential: { weekly: '75 AI credits/week', monthly: '300 AI credits/month', yearly: '300 AI credits/month, billed yearly' },
-    premium: { weekly: '300 AI credits/week', monthly: '1200 AI credits/month', yearly: '1200 AI credits/month, billed yearly' }
+    essential: { weekly: '230 AI credits/week', monthly: '1,000 AI credits/month', yearly: '1,000 AI credits/month, billed yearly' },
+    premium: { weekly: '460 AI credits/week', monthly: '2,000 AI credits/month', yearly: '2,000 AI credits/month, billed yearly' }
   };
-  var SHORT = { essential: { weekly: '75/week', monthly: '300/month', yearly: '300/month' }, premium: { weekly: '300/week', monthly: '1200/month', yearly: '1200/month' } };
+  var SHORT = { essential: { weekly: '230/week', monthly: '1,000/month', yearly: '1,000/month' }, premium: { weekly: '460/week', monthly: '2,000/month', yearly: '2,000/month' } };
   var pricing = null, billing = 'monthly';
 
   function fmt(n) { var v = Number(n); if (!isFinite(v)) return null; return sym + (v % 1 === 0 ? v.toFixed(0) : v.toFixed(2)); }
